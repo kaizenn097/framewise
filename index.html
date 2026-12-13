@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Framewise · AI Gaming Performance Advisor</title>
+  <style>*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0d0f12;--panel:#171a1e;--line:#2b3036;--soft:#a9b0ba;--accent:#b5f875}
+body{margin:0;background:var(--bg);color:#f5f6f7;font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+nav,main{width:min(1120px,92%);margin:auto}
+header{border-bottom:1px solid #23272c}
+nav,.title,.heading,footer,.meta,.brand,h2,button,.score,.note{display:flex;align-items:center}
+nav,.title,.heading,footer{justify-content:space-between}
+nav{height:72px}
+.brand{font-weight:750;letter-spacing:-1px;font-size:23px;gap:8px}
+.brand svg{width:33px;color:var(--accent)}
+button,select,input{font:inherit;color:inherit;cursor:pointer}
+button{border:0;background:none;gap:9px;justify-content:center;padding:6px;color:var(--soft);font-size:14px;font-weight:550}
+button:hover{color:white}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.symbols{position:absolute;width:0;height:0}
+button svg,h2 svg,.note svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+h2 svg,.note svg{color:var(--accent);width:21px;height:21px}
+.title{margin:34px 0 26px;gap:12px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(27px,3.2vw,38px);line-height:1.2;letter-spacing:-1.5px;font-weight:650}
+h2{font-size:19px;font-weight:620;gap:10px;letter-spacing:-.55px}
+.outline{border:1px solid #373d44;color:#e1e3e6;padding:9px 15px;border-radius:9px;white-space:nowrap}
+.outline:hover{background:#22272e}
+.layout{display:grid;grid-template-columns:minmax(306px,33%) 1fr;gap:22px;align-items:start}
+.panel,.hero,dialog{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel)}
+.panel{padding:24px 26px}
+form .heading{margin-bottom:23px}
+label,legend{display:block;font-weight:500;font-size:14px;color:#d3d7dc;padding:0;margin-bottom:8px}
+select,input{border:1px solid #373c43;background:#101317;width:100%;height:45px;border-radius:9px;padding:0 12px;font-size:14px}
+select{appearance:none;padding-right:31px;background-image:linear-gradient(45deg,transparent 49%,#abb2bb 50%,#abb2bb 65%,transparent 66%),linear-gradient(135deg,transparent 35%,#abb2bb 36%,#abb2bb 51%,transparent 52%);background-size:6px 6px;background-position:right 18px center,right 13px center;background-repeat:no-repeat}
+form>select{margin-bottom:19px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+#targets{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+#targets label{margin:0;position:relative;cursor:pointer}
+#targets span{display:block;text-align:center;border-radius:8px;background:#101317;border:1px solid #32383e;line-height:38px;font-variant-numeric:tabular-nums}
+#targets input{position:absolute;inset:0;opacity:0;margin:0;height:100%}
+#targets input:checked+span{background:#273722;border-color:var(--accent);color:var(--accent);font-weight:700}
+#targets input:focus-visible+span{outline:2px solid white}
+details{margin:24px 0 22px;border-top:1px solid var(--line);padding-top:18px}
+summary{cursor:pointer;list-style:none;font-size:14px;color:#d8dde1}
+summary::after{content:'+';float:right;font-size:21px;line-height:18px;color:var(--soft)}
+details[open] summary::after{content:'−'}
+details p{font-size:13px;color:var(--soft);margin:10px 0}
+.pair{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
+#clear{margin-top:5px;font-size:13px;padding-left:0}
+.primary{height:48px;width:100%;background:var(--accent);color:#13210c;border-radius:10px;font-size:15px;font-weight:700}
+.primary:hover{background:#ccffa1}
+.hero{position:relative;isolation:isolate;padding:26px 30px;background:#211d20;border-color:#49332d}
+.hero::before,.hero::after{content:'';position:absolute;inset:0;z-index:-1}
+.hero::before{background:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgMzQwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWF4WU1pZCBzbGljZSI+CjxkZWZzPgogIDxsaW5lYXJHcmFkaWVudCBpZD0ic2t5IiB4Mj0iMCIgeTI9IjEiPgogICAgPHN0b3Agc3RvcC1jb2xvcj0iIzk5MmUzMCIvPjxzdG9wIG9mZnNldD0iLjQiIHN0b3AtY29sb3I9IiNmMDY0MzciLz4KICAgIDxzdG9wIG9mZnNldD0iLjY4IiBzdG9wLWNvbG9yPSIjZmZhYzUyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNmEyNjI1Ii8+CiAgPC9saW5lYXJHcmFkaWVudD4KICA8bGluZWFyR3JhZGllbnQgaWQ9ImRpc2MiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZjViNyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmYjc1YSIvPjwvbGluZWFyR3JhZGllbnQ+CiAgPHJhZGlhbEdyYWRpZW50IGlkPSJnbG93Ij48c3RvcCBzdG9wLWNvbG9yPSIjZmZjZTcwIiBzdG9wLW9wYWNpdHk9Ii43Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZjY4NDRjIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PgogIDxwYXRoIGlkPSJwaW5lIiBkPSJNMCAwbC0zIDEyIDItMS01IDkgMy0xLTYgMTEgNS0yLTggMTMgNi0yLTkgMTQgNy0yLTExIDE2IDE2LTV2MTBoNlY2MmwxNiA1TDggNTFsNyAyLTktMTQgNiAyLTgtMTMgNSAyLTYtMTEgMyAxLTUtOSAyIDFaIi8+CiAgPGcgaWQ9InRyZWVzIj48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDEyKSBzY2FsZSguNykiLz48dXNlIGhyZWY9IiNwaW5lIiB4PSIxNyIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM5IDE4KSBzY2FsZSguNzgpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTEgMjYpIHNjYWxlKC41NCkiLz48L2c+CiAgPGZpbHRlciBpZD0iZ3JhaW4iPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIuNTYiIG51bU9jdGF2ZXM9IjMiIHN0aXRjaFRpbGVzPSJzdGl0Y2giLz48L2ZpbHRlcj4KPC9kZWZzPgo8cGF0aCBmaWxsPSJ1cmwoI3NreSkiIGQ9Ik0wIDBIOTAwVjM0MEgwWiIvPgo8ZWxsaXBzZSBjeD0iNjkxIiBjeT0iMTM1IiByeD0iMjkwIiByeT0iMjE4IiBmaWxsPSJ1cmwoI2dsb3cpIi8+CjxjaXJjbGUgY3g9IjY5MSIgY3k9IjEzNyIgcj0iOTEiIGZpbGw9InVybCgjZGlzYykiLz4KPGcgZmlsbD0iI2ZmYzM2YSIgb3BhY2l0eT0iLjQ4Ij4KICA8cGF0aCBkPSJNMzY2IDc4aDE0NWwyNS02IDQ3IDIgMTMtNSA1OCA1LTM0IDIgNzYgMi0xNjQgNXpNNzEyIDEwNGwxMDQtNCAxMi01IDcyLTR2MTZ6TTI5NyAxMTBsMTYzLTcgMjQgNCA4OSAxIDk2IDQtMTAyIDJ6Ii8+CjwvZz4KPHBhdGggZmlsbD0iI2FmNDMzMSIgZD0iTTAgMTc4bDMyMy01NiA0MCA3IDc0LTE2IDQyIDQzIDE4IDQgMjYtMTIgMjggOSAxOCAxNyAzNy0xNCAyMiA1IDIxLTEzIDE4LTEgMTQtNSAzMSAxMCAzOC0xNiA2IDMgMjktMTcgMjItMiAzNi0xNyA1NyAyMXYyMTJIMFoiLz4KPHBhdGggZmlsbD0iIzgxMzEzMSIgZD0iTTAgMTgzbDMyNy0xMiA1MS0zMSAzNy03IDMxIDEgMTctNSAxMyAzIDQgMzQgMTMgNyA3IDEwIDQzIDUgMzAgMTAgNzggNCA2My0yNCAxOC0xIDIyLTEzIDgtNiAxMS0yIDItMzcgOC02IDEyIDIgMiAzMSAxMy0zIDctNTkgMTIgMSAzLTYgMzItMSAyIDEzIDE2IDggMyA1NiAxNSAxMXYxNzRIMFoiLz4KPHBhdGggZmlsbD0iIzU2MjMyYSIgZD0iTTAgMTYxbDMxNi0yNCAyMSA0IDE1IDQ5IDYzIDE0IDMzLTIgNDUgMTQgMjgtNyA0LTQxIDMtNSA3IDEgNCA0MSA3IDIgNy03NiA1LTEgNCA1IDE0LTQgMiA1NSA4IDggNSAyNSA0NyAxMSA0My0zIDMyLTEzIDUwLTIgNjMtMzAgMTgtMyAxMS0xNyA1NS0xNHYxOTJIMFoiLz4KPHBhdGggZmlsbD0iIzM4MWUyNiIgZD0iTTAgMjI1bDMxNC0zNyA2NCAzMCA3My0xIDEwMSAyNyAzNSAzIDQ1IDEyIDQ3LTggNDktOCA1My0xNyA0My0xIDc2LTI4djE0M0gwWiIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiM1MDIyMmEiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNNjIxIDEwMHE3IDAgMTEgNSAyLTcgMTAtMTBtLTMzLTlxNCAwIDcgNCAyLTUgNi02bTM0IDI0cTQtMSA3IDIgMi00IDYtNiIvPjwvZz4KPGcgZmlsbD0iIzI3MWEyMSI+CiAgPHVzZSBocmVmPSIjdHJlZXMiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY5NyAyMjApIHNjYWxlKC43OCkiLz48dXNlIGhyZWY9IiN0cmVlcyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzM3IDE5Nikgc2NhbGUoMS4wNCkiLz4KICA8dXNlIGhyZWY9IiN0cmVlcyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODAzIDE2MCkgc2NhbGUoMS40KSIvPjx1c2UgaHJlZj0iI3RyZWVzIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MjEgMTkwKSBzY2FsZSgxLjEpIi8+CiAgPHBhdGggZD0iTTAgMjIwbDMxMCAxMyA1Ny0xMyAxMzcgMzYgNTEgNCA4MSAyMyA3Ni0zMCA3Mi0xMCAxMTYtMzh2MTM1SDBaIi8+CjwvZz4KPGcgZmlsbD0iIzExMTIxOSI+CiAgPHVzZSBocmVmPSIjdHJlZXMiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgxOCAxMzkpIHNjYWxlKDEuODMpIi8+CiAgPHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODg4IDQ0KSBzY2FsZSgzLjIpIi8+CiAgPHVzZSBocmVmPSIjdHJlZXMiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDc0NSAyMjcpIHNjYWxlKDEuMSkiLz4KICA8dXNlIGhyZWY9IiN0cmVlcyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTE4IDIxMikgc2NhbGUoMS4zKSIvPgogIDx1c2UgaHJlZj0iI3RyZWVzIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1ODggMjY1KSBzY2FsZSguNzUpIi8+CiAgPHBhdGggZD0iTTAgMjcwbDMwNi0xNiA3Ny05IDEyMCAxOSAxMDYgMzAgMzkgNiA1OC00IDkwLTMzIDEwNC0zNXYxMTJIMFoiLz4KPC9nPgo8cGF0aCBmaWx0ZXI9InVybCgjZ3JhaW4pIiBvcGFjaXR5PSIuMTE1IiBkPSJNMCAwSDkwMFYzNDBIMFoiLz4KPC9zdmc+Cg==') center right/cover no-repeat;filter:hue-rotate(var(--hue,0deg))}
+.hero::after{background:linear-gradient(90deg,#101214f7 0%,#121317c9 32%,transparent 78%),linear-gradient(0deg,#1012168a,transparent 43%)}
+.eyebrow{font-size:11px;letter-spacing:1.8px;font-weight:700;color:#ddd9d6}
+.hero h2{font-size:clamp(22px,2.5vw,31px);letter-spacing:-1.1px;margin-top:4px;line-height:1.3;text-shadow:0 1px 8px #151617}
+.score{font-size:20px;align-items:baseline;font-weight:600;gap:10px;margin:8px 0 17px}
+.score strong{font-size:76px;letter-spacing:-4px;line-height:1.05;font-weight:650}
+.meta{gap:13px;font-size:13px;font-weight:550}
+.meta b{padding:5px 11px;border-radius:7px;background:var(--accent);color:#1a2710;font-weight:650}
+.meta span{color:#f7f8f9;text-shadow:0 1px 4px black}
+.comparison{margin-top:20px}
+#res,footer{font-size:13px;color:var(--soft)}
+#bars{margin:22px 0 23px;display:grid;gap:17px}
+.row{display:grid;grid-template-columns:86px 1fr 74px;align-items:center;gap:12px;font-size:14px}
+.row strong{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.track{height:9px;background:#30353c;border-radius:10px;position:relative}
+.track div{background:#858e9b;height:100%;border-radius:inherit}
+.row small{grid-column:2/4;color:var(--soft);font-size:12px;margin-top:-10px}
+.pick{color:var(--accent);font-weight:600}
+.pick small{font-weight:400}
+.pick .track div{background:var(--accent)}
+.note{gap:12px;align-items:start;padding-top:20px;border-top:1px solid var(--line);font-size:14px}
+.note strong{font-weight:600}
+.note p,dialog p{color:var(--soft);margin-top:6px;line-height:1.55}
+footer{margin:30px 0;padding-top:18px;border-top:1px solid #25292e;gap:10px;flex-wrap:wrap}
+dialog{max-width:min(92%,520px);padding:25px;overflow:auto}
+dialog::backdrop{background:#000a}
+dialog h3{margin-top:17px;font-size:16px}
+#close{font-size:24px;line-height:1}
+#error{color:#ffb593;margin:12px 0}
+@media(max-width:950px){.panel,.hero{padding:20px}.layout{gap:16px}.row{grid-template-columns:72px 1fr 68px;gap:10px}}
+@media(max-width:760px){
+  .layout{grid-template-columns:1fr}nav{height:60px}.title{margin:22px 0;flex-wrap:wrap}
+  .brand{font-size:20px}.brand svg{width:28px}.outline{padding:7px 10px;font-size:13px}
+  .hero{background-position:70%}.hero::before{background-position:74% center}
+  .hero::after{background:linear-gradient(90deg,#101214ee,transparent 100%)}
+  .score strong{font-size:62px}.meta{flex-wrap:wrap;gap:9px}.comparison{margin-top:16px}
+  .row{font-size:13px}.row small{margin-top:-6px}.heading h2{font-size:17px}
+  .panel, .hero{padding:19px}footer{font-size:12px}#res{font-size:12px}
+}
+</style>
+  
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="tune" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 18h10m4 0h4M3 12h12m4 0h2"/><circle cx="9" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></symbol>
+    <symbol id="chart" viewBox="0 0 24 24"><path d="M4 20v-6m7 6V4m7 16V9"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-3v-.3"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="m10 4 2.4 6.6L19 13l-6.6 2.4L10 22l-2.4-6.6L1 13l6.6-2.4zM19 2v6m-3-3h6"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 1 7M4 4v6h6"/></symbol>
+  </svg>
+  <header><nav>
+    <div class="brand"><svg viewBox="0 0 38 34" aria-hidden="true"><path fill="currentColor" d="M1 31 13 3h24l-3 7H18l-2 5h14l-3 7H13l-4 9zm13 0 3-6h8l-3 6z"/></svg>Framewise</div>
+    <button id="about"><svg><use href="#info"/></svg>How it works</button>
+  </nav></header>
+  <main>
+    <div class="title"><h1>Performance advisor</h1>
+      <button class="outline" id="export" disabled><svg><use href="#download"/></svg>Export report</button>
+    </div>
+    <p id="error" role="alert" hidden></p>
+    <div class="layout">
+      <form id="controls" class="panel">
+        <div class="heading"><h2><svg><use href="#tune"/></svg>Configuration</h2>
+          <button type="button" id="restore" aria-label="Restore defaults" title="Restore defaults"><svg><use href="#reset"/></svg></button>
+        </div>
+        <label for="game">Game</label><select id="game"></select>
+        <label for="gpu">Laptop GPU</label><select id="gpu"></select>
+        <label for="height">Resolution</label><select id="height"></select>
+        <fieldset><legend>Target FPS</legend><div id="targets"></div></fieldset>
+        <details id="calibration">
+          <summary>Calibrate with my FPS</summary>
+          <p>Enter an uncapped average from this game at the selected resolution. Leave blank to use the model alone.</p>
+          <div class="pair">
+            <div><label for="anchor">Preset</label><select id="anchor"></select></div>
+            <div><label for="measured">Avg. FPS</label><input type="number" id="measured" min="1" max="500" step="any" placeholder="e.g. 55"></div>
+          </div>
+          <button type="button" id="clear">Clear reading</button>
+        </details>
+        <button type="submit" class="primary"><svg><use href="#spark"/></svg>Analyze performance</button>
+      </form>
+      <section id="report" aria-live="polite" aria-label="Analysis" hidden>
+        <div class="hero">
+          <div class="eyebrow" id="heroLabel">ESTIMATED AVERAGE</div>
+          <h2 id="gameName"></h2>
+          <div class="score"><strong id="fps"></strong> FPS</div>
+          <div class="meta"><b id="quality"></b><span id="gap"></span></div>
+        </div>
+        <div class="panel comparison">
+          <div class="heading"><h2><svg><use href="#chart"/></svg>Preset comparison</h2><span id="res"></span></div>
+          <div id="bars"></div>
+          <div class="note"><svg><use href="#spark"/></svg><div><strong id="reason"></strong><p id="tip"></p></div></div>
+        </div>
+      </section>
+    </div>
+    <footer><span>Framewise &nbsp; / &nbsp; AI Gaming Performance Advisor</span><span>Local estimates · Results vary by laptop</span></footer>
+  </main>
+  <dialog id="method">
+    <div class="heading"><h2>How it works</h2><button id="close" aria-label="Close">×</button></div>
+    <p>Choose a laptop GPU, game, resolution and frame rate. Framewise picks the highest listed preset that meets your goal. If none qualify, it shows the fastest option.</p>
+    <h3>Reading the chart</h3>
+    <p><b>Benchmark + model</b> combines a published 1080p average for the chosen GPU with a regression estimate. <b>Model only</b> means there is no matching reading. Other resolutions use approximate scaling.</p>
+    <p>The model averaged 7.54 FPS absolute error across 174 held-out 1080p results. Individual errors can be much larger. See the README for Notebookcheck sources and preset definitions.</p>
+    <h3>For a closer estimate</h3>
+    <p>CPU, memory, power limits, game updates and cooling can change performance. Your own measured average scales the estimates for the other presets. Changing the game, GPU or resolution clears that reading.</p>
+    <p>Everything runs locally. The advisor does not scan your laptop or change game settings.</p>
+  </dialog>
+<script>window.offline={"games":{"rdr2":"Red Dead Redemption 2","cyberpunk":"Cyberpunk 2077","mafia":"Mafia: Definitive Edition","witcher":"The Witcher 3 \u00b7 Classic","forza":"Forza Horizon 5","bg3":"Baldur\u2019s Gate 3","gta":"GTA V \u00b7 Legacy","farcry":"Far Cry 5","f1":"F1 23","returnal":"Returnal"},"gpus":{"3050-6":"RTX 3050 \u00b7 6 GB","3050-4":"RTX 3050 \u00b7 4 GB","1650":"GTX 1650 \u00b7 4 GB","2060":"RTX 2060 \u00b7 6 GB","2070":"RTX 2070 \u00b7 8 GB","3060":"RTX 3060 \u00b7 6 GB","4050":"RTX 4050 \u00b7 6 GB","4060":"RTX 4060 \u00b7 8 GB"},"resolutions":{"720":1280,"900":1600,"1080":1920,"1440":2560},"targets":[30,45,60,90,120,144],"presets":{"rdr2":["Medium","High","Maximum"],"cyberpunk":["Low","Medium","High","Ultra"],"mafia":["Medium","High"],"witcher":["High","Ultra"],"forza":["Medium","High","Extreme"],"bg3":["Low","Medium","High","Ultra"],"gta":["High","Highest"],"farcry":["Medium","High","Ultra"],"f1":["Low","Medium","High"],"returnal":["Low","Medium","High","Epic"]},"tips":{"rdr2":"Reduce reflection quality first, then lower water physics. Test near a river to see the difference.","cyberpunk":"Start with ray tracing and upscaling off. If the city feels slow, reduce volumetric fog resolution.","mafia":"Try lowering shadows and reflections. Repeat the same drive through downtown to compare.","witcher":"Keep HairWorks off on High. Try lowering foliage visibility range in wooded areas.","forza":"Lower environment texture quality if you see a memory warning. Compare runs with the built-in benchmark.","bg3":"Try lowering shadow quality. Check performance in a crowded town as well as outdoors.","gta":"Reduce MSAA before reducing texture quality. Leave advanced graphics off for a lighter load.","farcry":"Try reducing shadows and volumetric fog. Use the built-in benchmark to compare one change at a time.","f1":"Reduce mirror quality first. Compare the same lap with a full grid in wet weather.","returnal":"Try lowering shadows and particle quality. Check frame pacing during a busy fight."},"predictions":{"rdr2/3050-6/720":{"Medium":[110.48048595240273,null],"High":[73.9685435841865,null],"Maximum":[48.722744355181426,null]},"rdr2/3050-6/900":{"Medium":[85.47499043620928,null],"High":[57.226943753329586,null],"Maximum":[37.69512843724445,null]},"rdr2/3050-6/1080":{"Medium":[69.30756292252143,null],"High":[46.402579103036445,null],"Maximum":[30.56516850957264,null]},"rdr2/3050-6/1440":{"Medium":[49.785294537036144,null],"High":[33.33209206194872,null],"Maximum":[21.95569794488824,null]},"rdr2/3050-4/720":{"Medium":[101.92820957387208,null],"High":[68.54278765597614,null],"Maximum":[44.757693245304516,null]},"rdr2/3050-4/900":{"Medium":[78.85838538273714,null],"High":[53.02922112317401,null],"Maximum":[34.62750339220418,null]},"rdr2/3050-4/1080":{"Medium":[63.94247579309687,null],"High":[42.99884751048451,null],"Maximum":[28.077778750921503,null]},"rdr2/3050-4/1440":{"Medium":[45.931423015772936,null],"High":[30.887109541792196,null],"Maximum":[20.168945871362162,null]},"rdr2/1650/720":{"Medium":[76.69692385059017,48.0],"High":[52.636361091453864,33.0],"Maximum":[33.461062297416795,21.0]},"rdr2/1650/900":{"Medium":[59.337798671886574,48.0],"High":[40.722960458620534,33.0],"Maximum":[25.887684645859423,21.0]},"rdr2/1650/1080":{"Medium":[48.11416993611628,48.0],"High":[33.02029201727238,33.0],"Maximum":[20.991079652127365,21.0]},"rdr2/1650/1440":{"Medium":[34.561569050586,48.0],"High":[23.71927239191175,33.0],"Maximum":[15.07839893749835,21.0]},"rdr2/2060/720":{"Medium":[128.22160726361196,81.0],"High":[85.4248783731241,54.0],"Maximum":[54.583357687571905,34.0]},"rdr2/2060/900":{"Medium":[99.20069196015574,81.0],"High":[66.09031992403476,54.0],"Maximum":[42.229285435360936,34.0]},"rdr2/2060/1080":{"Medium":[80.43707480865174,81.0],"High":[53.589464980673156,54.0],"Maximum":[34.24169856642099,34.0]},"rdr2/2060/1440":{"Medium":[57.779891431517235,81.0],"High":[38.494605576126,54.0],"Maximum":[24.596638183388297,34.0]},"rdr2/2070/720":{"Medium":[156.95609906210137,98.0],"High":[106.21877170910399,67.0],"Maximum":[69.30365729060482,43.0]},"rdr2/2070/900":{"Medium":[121.43158993722788,98.0],"High":[82.17784722537338,67.0],"Maximum":[53.61788005404717,43.0]},"rdr2/2070/1080":{"Medium":[98.46304184891683,98.0],"High":[66.63406791090024,67.0],"Maximum":[43.47616275419716,43.0]},"rdr2/2070/1440":{"Medium":[70.72837844465508,98.0],"High":[47.864858570392066,67.0],"Maximum":[31.229976596890015,43.0]},"rdr2/3060/720":{"Medium":[161.85184097963858,null],"High":[102.21106986644003,63.3],"Maximum":[76.79467288023277,49.0]},"rdr2/3060/900":{"Medium":[125.21925877278969,null],"High":[79.07722476051147,63.3],"Maximum":[59.41342376804564,49.0]},"rdr2/3060/1080":{"Medium":[101.53428052131294,null],"High":[64.11992212994483,63.3],"Maximum":[48.175490693027946,49.0]},"rdr2/3060/1440":{"Medium":[72.9345232786569,null],"High":[46.05888700053848,63.3],"Maximum":[34.60561722967858,49.0]},"rdr2/4050/720":{"Medium":[162.5743552538686,null],"High":[106.58000646952767,null],"Maximum":[73.19437949426774,null]},"rdr2/4050/900":{"Medium":[125.77824346721292,null],"High":[82.45732226050077,null],"Maximum":[56.62799935503675,null]},"rdr2/4050/1080":{"Medium":[101.98753435244824,null],"High":[66.8606807889306,null],"Maximum":[45.91692386797967,null]},"rdr2/4050/1440":{"Medium":[73.26010644060325,null],"High":[48.027640067863544,null],"Maximum":[32.98323418986073,null]},"rdr2/4060/720":{"Medium":[192.53626739765303,null],"High":[125.06478849369985,null],"Maximum":[87.47221799929335,null]},"rdr2/4060/900":{"Medium":[148.9587547752809,null],"High":[96.75836875854226,null],"Maximum":[67.67427688673204,null]},"rdr2/4060/1080":{"Medium":[120.78349721668687,null],"High":[78.4567122709187,null],"Maximum":[54.873819577245335,null]},"rdr2/4060/1440":{"Medium":[86.76170003074864,null],"High":[56.35734924313631,null],"Maximum":[39.41718846872926,null]},"cyberpunk/3050-6/720":{"Low":[99.42063130929601,63.0],"Medium":[77.76165154147886,49.0],"High":[64.78158075039009,41.0],"Ultra":[55.23263586786696,35.0]},"cyberpunk/3050-6/900":{"Low":[76.91835745531631,63.0],"Medium":[60.161542235388694,49.0],"High":[50.11930339868034,41.0],"Ultra":[42.73160985738664,35.0]},"cyberpunk/3050-6/1080":{"Low":[62.36940035939424,63.0],"Medium":[48.78210401330173,49.0],"High":[40.63933504069113,41.0],"Ultra":[34.64900930502878,35.0]},"cyberpunk/3050-6/1440":{"Low":[44.80144498028191,63.0],"Medium":[35.04136221257,49.0],"High":[29.192214809974963,41.0],"Ultra":[24.889219313565317,35.0]},"cyberpunk/3050-4/720":{"Low":[80.52636133672223,49.0],"Medium":[65.0171548165431,39.8],"High":[50.136949985857115,30.0],"Ultra":[41.95465695353126,25.0]},"cyberpunk/3050-4/900":{"Low":[62.30050407349222,49.0],"Medium":[50.30155903303844,39.8],"High":[38.78925118403355,30.0],"Ultra":[32.4588896486433,25.0]},"cyberpunk/3050-4/1080":{"Low":[50.51648539698694,49.0],"Medium":[40.78711737774427,39.8],"High":[31.452340075560016,30.0],"Ultra":[26.319354061787877,25.0]},"cyberpunk/3050-4/1440":{"Low":[36.28721020354389,49.0],"Medium":[29.298370428024715,39.8],"High":[22.59297468432489,30.0],"Ultra":[18.90582699402437,25.0]},"cyberpunk/1650/720":{"Low":[64.9102919414167,41.0],"Medium":[51.050523044173644,32.2],"High":[42.41060804529713,27.0],"Ultra":[35.33499597516659,22.5]},"cyberpunk/1650/900":{"Low":[50.218882864928986,41.0],"Medium":[39.49605155469834,32.2],"High":[32.81164348450945,27.0],"Ultra":[27.33748333024212,22.5]},"cyberpunk/1650/1080":{"Low":[40.72007924537133,41.0],"Medium":[32.02545053645056,32.2],"High":[26.60538519850617,27.0],"Ultra":[22.16665174672541,22.5]},"cyberpunk/1650/1440":{"Low":[29.250215320202923,41.0],"Medium":[23.004653755043172,32.2],"High":[19.111290060215318,27.0],"Ultra":[15.922840734485359,22.5]},"cyberpunk/2060/720":{"Low":[111.84760128402816,null],"Medium":[89.24549694595683,null],"High":[73.83322308055932,null],"Ultra":[63.15178777504903,null]},"cyberpunk/2060/900":{"Low":[86.53268102191346,null],"Medium":[69.04620243267952,null],"High":[57.1222508869501,null],"Ultra":[48.85838806345729,null]},"cyberpunk/2060/1080":{"Low":[70.16519339954336,null],"Medium":[55.9862480854618,null],"High":[46.317688687874,null],"Ultra":[39.61691937863658,null]},"cyberpunk/2060/1440":{"Low":[50.40135119957104,null],"Medium":[40.21627270423851,null],"High":[33.27111322870136,null],"Ultra":[28.457788973481957,null]},"cyberpunk/2070/720":{"Low":[147.4348990578029,null],"Medium":[118.22327427019064,null],"High":[99.00311008359296,null],"Ultra":[85.80170696809404,null]},"cyberpunk/2070/900":{"Low":[114.06536166358269,null],"Medium":[91.46532213784243,null],"High":[76.59533549839573,null],"Ultra":[66.38185937802506,null]},"cyberpunk/2070/1080":{"Low":[92.4901212674476,null],"Medium":[74.16483508153458,null],"High":[62.107477374783464,null],"Ultra":[53.82586031629954,null]},"cyberpunk/2070/1440":{"Low":[66.43788549041297,null],"Medium":[53.27439031368819,null],"High":[44.61329938137455,null],"Ultra":[38.66441404889682,null]},"cyberpunk/3060/720":{"Low":[166.22287202005694,107.6],"Medium":[132.72419940518745,85.8],"High":[112.90043248632016,73.3],"Ultra":[97.95474047389666,63.6]},"cyberpunk/3060/900":{"Low":[128.60097666763215,107.6],"Medium":[102.68419419968355,85.8],"High":[87.3472206772298,73.3],"Ultra":[75.78424762536619,63.6]},"cyberpunk/3060/1080":{"Low":[104.27635308062993,107.6],"Medium":[83.26167940263531,85.8],"High":[70.82566446980171,73.3],"Ultra":[61.449805188933475,63.6]},"cyberpunk/3060/1440":{"Low":[74.90422015228857,107.6],"Medium":[59.808873056788634,85.8],"High":[50.87578350362942,73.3],"Ultra":[44.14087758351159,63.6]},"cyberpunk/4050/720":{"Low":[140.59434931043793,86.0],"Medium":[113.99401330307042,70.0],"High":[94.74800714455954,58.0],"Ultra":[81.82170300409958,50.0]},"cyberpunk/4050/900":{"Low":[108.77306122523801,86.0],"Medium":[88.19328692184443,70.0],"High":[73.30330722857386,58.0],"Ultra":[63.30266581885602,50.0]},"cyberpunk/4050/1080":{"Low":[88.19884912148339,86.0],"Medium":[71.51169893656206,70.0],"High":[59.43812982307267,58.0],"Ultra":[51.32909020537451,50.0]},"cyberpunk/4050/1440":{"Low":[63.35536117825042,86.0],"Medium":[51.36857861212867,70.0],"High":[42.69584263524427,58.0],"Ultra":[36.87092384202535,50.0]},"cyberpunk/4060/720":{"Low":[185.87293592055178,117.0],"Medium":[149.4086270043488,94.0],"High":[128.15046432036578,81.0],"Ultra":[113.50304969980171,72.0]},"cyberpunk/4060/900":{"Low":[143.80356207886308,117.0],"Medium":[115.59236777602295,94.0],"High":[99.14565108718028,81.0],"Ultra":[87.8134450979046,72.0]},"cyberpunk/4060/1080":{"Low":[116.6033991510269,117.0],"Medium":[93.72829715586741,94.0],"High":[80.39244480930822,81.0],"Ultra":[71.20370345181307,72.0]},"cyberpunk/4060/1440":{"Low":[83.75903474261526,117.0],"Medium":[67.32729710285916,94.0],"High":[57.74783262626117,81.0],"Ultra":[51.14733802484317,72.0]},"mafia/3050-6/720":{"Medium":[107.50464169487556,null],"High":[99.74779259073682,null]},"mafia/3050-6/900":{"Medium":[83.17268105316252,null],"High":[77.17147099985937,null]},"mafia/3050-6/1080":{"Medium":[67.44073086301144,null],"High":[62.574637971301925,null]},"mafia/3050-6/1440":{"Medium":[48.444304030159074,null],"High":[44.948872108405354,null]},"mafia/3050-4/720":{"Medium":[101.32159099946554,64.0],"High":[93.45291699850439,58.9]},"mafia/3050-4/900":{"Medium":[78.38906524534958,64.0],"High":[72.30134007669345,58.9]},"mafia/3050-4/1080":{"Medium":[63.56192664314323,64.0],"High":[58.62568280119113,58.9]},"mafia/3050-4/1440":{"Medium":[45.65806538036682,64.0],"High":[42.1122423386168,58.9]},"mafia/1650/720":{"Medium":[75.0182220806931,47.0],"High":[70.13556183475811,44.0]},"mafia/1650/900":{"Medium":[58.039044267520396,47.0],"High":[54.26149627588363,44.0]},"mafia/1650/1080":{"Medium":[47.061072390949676,47.0],"High":[43.998040224615565,44.0]},"mafia/1650/1440":{"Medium":[33.805103677233326,47.0],"High":[31.604853774523118,44.0]},"mafia/2060/720":{"Medium":[118.98606688720439,74.0],"High":[110.7704884275189,69.0]},"mafia/2060/900":{"Medium":[92.05546881471487,74.0],"High":[85.69935547745024,69.0]},"mafia/2060/1080":{"Medium":[74.64335666699621,74.0],"High":[69.48948975438257,69.0]},"mafia/2060/1440":{"Medium":[53.61812391316807,74.0],"High":[49.91597696946451,69.0]},"mafia/2070/720":{"Medium":[155.92621204263025,98.1],"High":[142.84551460193134,89.6]},"mafia/2070/900":{"Medium":[120.63480141497612,98.1],"High":[110.51471116551456,89.6]},"mafia/2070/1080":{"Medium":[97.81696431957074,98.1],"High":[89.61106937689026,89.6]},"mafia/2070/1440":{"Medium":[70.26428536828746,98.1],"High":[64.36979305843637,89.6]},"mafia/3060/720":{"Medium":[157.16219333777576,null],"High":[146.30725773490076,92.0]},"mafia/3060/900":{"Medium":[121.59103806139537,null],"High":[113.19294396502133,92.0]},"mafia/3060/1080":{"Medium":[98.59233067179028,null],"High":[91.78271967279181,92.0]},"mafia/3060/1440":{"Medium":[70.82124972530157,null],"High":[65.92974185845064,92.0]},"mafia/4050/720":{"Medium":[157.85990926782262,null],"High":[145.90661562263145,null]},"mafia/4050/900":{"Medium":[122.13083712123694,null],"High":[112.88298080347882,null]},"mafia/4050/1080":{"Medium":[99.03002779365669,null],"High":[91.53138543791636,null]},"mafia/4050/1440":{"Medium":[71.13565812766441,null],"High":[65.74920241393859,null]},"mafia/4060/720":{"Medium":[186.77928598316655,null],"High":[172.34524611110717,null]},"mafia/4060/900":{"Medium":[144.50477426367578,null],"High":[133.3376490525171,null]},"mafia/4060/1080":{"Medium":[117.17197842050592,null],"High":[108.1170931343394,null]},"mafia/4060/1440":{"Medium":[84.16745894922471,null],"High":[77.66311639320637,null]},"witcher/3050-6/720":{"High":[141.03101768483467,86.0],"Ultra":[79.79327898364141,49.0]},"witcher/3050-6/900":{"High":[109.11089667919714,86.0],"Ultra":[61.733343216275024,49.0]},"witcher/3050-6/1080":{"High":[88.47278365909771,86.0],"Ultra":[50.05660190828262,49.0]},"witcher/3050-6/1440":{"High":[63.55213496546671,86.0],"Ultra":[35.956864798620934,49.0]},"witcher/3050-4/720":{"High":[128.99413889379642,79.0],"Ultra":[73.14264729351477,45.0]},"witcher/3050-4/900":{"High":[99.79837337993274,79.0],"Ultra":[56.587975912647934,45.0]},"witcher/3050-4/1080":{"High":[80.92170595511244,79.0],"Ultra":[45.884470781555414,45.0]},"witcher/3050-4/1440":{"High":[58.12801367605986,79.0],"Ultra":[32.959922354930484,45.0]},"witcher/1650/720":{"High":[97.76029365601674,62.0],"Ultra":[56.71448245652524,36.0]},"witcher/1650/900":{"High":[75.63381074273157,62.0],"Ultra":[43.87806411038534,36.0]},"witcher/1650/1080":{"High":[61.32782314885535,62.0],"Ultra":[35.57861397502637,36.0]},"witcher/1650/1440":{"High":[44.05325494122785,62.0],"Ultra":[25.556976775338594,36.0]},"witcher/2060/720":{"High":[174.1923614231301,111.0],"Ultra":[95.79381927596617,61.0]},"witcher/2060/900":{"High":[134.7666992804257,111.0],"Ultra":[74.11241646772552,61.0]},"witcher/2060/1080":{"High":[109.27584130248499,111.0],"Ultra":[60.094197629778634,61.0]},"witcher/2060/1440":{"High":[78.49547315793447,111.0],"Ultra":[43.16711196886139,61.0]},"witcher/2070/720":{"High":[223.88605071917613,140.0],"Ultra":[118.79679203494872,74.0]},"witcher/2070/900":{"High":[173.21301476051357,140.0],"Ultra":[91.90903330579306,74.0]},"witcher/2070/1080":{"High":[140.4501112927686,140.0],"Ultra":[74.52461914860756,74.0]},"witcher/2070/1440":{"High":[100.88870339138464,140.0],"Ultra":[53.53283188909006,74.0]},"witcher/3060/720":{"High":[230.4115907934508,145.0],"Ultra":[122.65195481342666,77.0]},"witcher/3060/900":{"High":[178.26160293996844,145.0],"Ultra":[94.89164149021393,77.0]},"witcher/3060/1080":{"High":[144.5437688776572,145.0],"Ultra":[76.94307281979283,77.0]},"witcher/3060/1440":{"High":[103.82927639674743,145.0],"Ultra":[55.2700655078617,77.0]},"witcher/4050/720":{"High":[231.84575625188822,146.0],"Ultra":[120.37775994735652,75.0]},"witcher/4050/900":{"High":[179.37116792592164,146.0],"Ultra":[93.13217435217865,75.0]},"witcher/4050/1080":{"High":[145.44346181342848,146.0],"Ultra":[75.51640545478743,75.0]},"witcher/4050/1440":{"High":[104.47554753818602,146.0],"Ultra":[54.24525592030527,75.0]},"witcher/4060/720":{"High":[289.370128000958,185.0],"Ultra":[155.5632486147944,100.0]},"witcher/4060/900":{"High":[223.87581580753022,185.0],"Ultra":[120.35398896872809,100.0]},"witcher/4060/1080":{"High":[181.53014246303022,185.0],"Ultra":[97.58926699912135,100.0]},"witcher/4060/1440":{"High":[130.39748086330928,185.0],"Ultra":[70.10072488966351,100.0]},"forza/3050-6/720":{"Medium":[141.96704331744988,null],"High":[126.08068670776527,null],"Extreme":[53.17405089662385,null]},"forza/3050-6/900":{"Medium":[109.83506784215075,null],"High":[97.54433461833051,null],"Extreme":[41.13895275407759,null]},"forza/3050-6/1080":{"Medium":[89.05997926083973,null],"High":[79.09401422327026,null],"Extreme":[33.357600182450724,null]},"forza/3050-6/1440":{"Medium":[63.97393173267173,null],"High":[56.8151386108323,null],"Extreme":[23.961568984737035,null]},"forza/3050-4/720":{"Medium":[137.33978031508124,87.0],"High":[121.60309810779603,77.0],"Extreme":[45.457090052971715,28.0]},"forza/3050-4/900":{"Medium":[106.25511200231422,87.0],"High":[94.08017676764423,77.0],"Extreme":[35.16860288983152,28.0]},"forza/3050-4/1080":{"Medium":[86.15716507667797,87.0],"High":[76.28509506475724,77.0],"Extreme":[28.51653033530617,28.0]},"forza/3050-4/1440":{"Medium":[61.88877027191838,87.0],"High":[54.79742421228067,77.0],"Extreme":[20.48411171959146,28.0]},"forza/1650/720":{"Medium":[108.13461068943033,68.0],"High":[95.38220397025755,60.0],"Extreme":[34.681799519254334,22.0]},"forza/1650/900":{"Medium":[83.66006661560363,68.0],"High":[73.7939637200249,60.0],"Extreme":[26.832127471777486,22.0]},"forza/1650/1080":{"Medium":[67.83592839815039,68.0],"High":[59.83597959738725,60.0],"Extreme":[21.756882961960915,22.0]},"forza/1650/1440":{"Medium":[48.728183954045555,68.0],"High":[42.981627726517594,60.0],"Extreme":[15.62849393045202,22.0]},"forza/2060/720":{"Medium":[156.85601675696017,null],"High":[139.69116949264674,null],"Extreme":[62.69172425373519,null]},"forza/2060/900":{"Medium":[121.35415966525692,null],"High":[108.07430175090751,null],"Extreme":[48.502452580866354,null]},"forza/2060/1080":{"Medium":[98.40025736167269,null],"High":[87.63225863708887,null],"Extreme":[39.32830839745794,null]},"forza/2060/1440":{"Medium":[70.68327883275124,null],"High":[62.94836556394788,null],"Extreme":[28.250472742774722,null]},"forza/2070/720":{"Medium":[188.81351310155432,null],"High":[169.02249521024788,null],"Extreme":[85.14667586016382,null]},"forza/2070/900":{"Medium":[146.078586525546,null],"High":[130.7669498107052,null],"Extreme":[65.8750841117588,null]},"forza/2070/1080":{"Medium":[118.44810716660051,null],"High":[106.03263663370105,null],"Extreme":[53.41494060194708,null]},"forza/2070/1440":{"Medium":[85.08413301497595,null],"High":[76.16580099993637,null],"Extreme":[38.36924050437353,null]},"forza/3060/720":{"Medium":[191.2887623026802,120.0],"High":[163.57622659318486,101.0],"Extreme":[82.72299765154985,51.0]},"forza/3060/900":{"Medium":[147.99360255728774,120.0],"High":[126.5533572115828,101.0],"Extreme":[63.99996680107843,51.0]},"forza/3060/1080":{"Medium":[120.00090165584507,120.0],"High":[102.61603684581932,101.0],"Extreme":[51.89449806859484,51.0]},"forza/3060/1440":{"Medium":[86.19954275877184,120.0],"High":[73.71157494462092,101.0],"Extreme":[37.27706995100696,51.0]},"forza/4050/720":{"Medium":[185.47768004572166,115.0],"High":[172.09844557574988,108.0],"Extreme":[80.45717890681253,49.0]},"forza/4050/900":{"Medium":[143.4977660658412,115.0],"High":[133.14670788116487,108.0],"Extreme":[62.24697998293533,49.0]},"forza/4050/1080":{"Medium":[116.3554438566676,115.0],"High":[107.96226811265225,108.0],"Extreme":[50.47308528362967,49.0]},"forza/4050/1440":{"Medium":[83.58092247259509,115.0],"High":[77.55190184487469,108.0],"Extreme":[36.25603485506356,49.0]},"forza/4060/720":{"Medium":[218.5570618145585,137.0],"High":[198.67335858397243,125.0],"Extreme":[127.63256621997067,84.0]},"forza/4060/900":{"Medium":[169.09015748187076,137.0],"High":[153.70681327570054,125.0],"Extreme":[98.74497095985649,84.0]},"forza/4060/1080":{"Medium":[137.10708441669817,137.0],"High":[124.633469724414,125.0],"Extreme":[80.06755254556444,84.0]},"forza/4060/1440":{"Medium":[98.48732653361732,137.0],"High":[89.52722816612625,125.0],"Extreme":[57.51445467497799,84.0]},"bg3/3050-6/720":{"Low":[97.25312113407732,59.7],"Medium":[80.8055563780201,50.3],"High":[72.40662854459403,45.4],"Ultra":[71.19594959620807,44.3]},"bg3/3050-6/900":{"Low":[75.24142863028362,59.7],"Medium":[62.51650777115023,50.3],"High":[56.01854326594528,45.4],"Ultra":[55.08188218374121,44.3]},"bg3/3050-6/1080":{"Low":[61.00965934667915,59.7],"Medium":[50.69163241707467,50.3],"High":[45.422745207910154,45.4],"Ultra":[44.66325174016435,44.3]},"bg3/3050-6/1440":{"Low":[43.82471020621714,59.7],"Medium":[36.41302253360807,50.3],"High":[32.62825373595295,45.4],"Ultra":[32.08269125479993,44.3]},"bg3/3050-4/720":{"Low":[90.71795275862132,56.0],"Medium":[71.5474127065185,44.0],"High":[62.071359255232544,38.0],"Ultra":[60.846554248463036,37.0]},"bg3/3050-4/900":{"Low":[70.18539136202095,56.0],"Medium":[55.35379722587279,44.0],"High":[48.02249730318214,38.0],"Ultra":[47.07490737055868,37.0]},"bg3/3050-4/1080":{"Low":[56.90996165358317,56.0],"Medium":[44.88373458310985,44.0],"High":[38.93913572322499,38.0],"Ultra":[38.170780575773264,37.0]},"bg3/3050-4/1440":{"Low":[40.87979844540745,56.0],"Medium":[32.241069400178894,44.0],"High":[27.970920621830683,38.0],"Ultra":[27.41899258235114,37.0]},"bg3/1650/720":{"Low":[76.31327760188974,49.0],"Medium":[58.983852278327326,37.6],"High":[52.083753090613705,33.2],"Ultra":[50.431497219239695,32.1]},"bg3/1650/900":{"Low":[59.04098463132666,49.0],"Medium":[45.63379827594942,37.6],"High":[40.29542646309543,33.2],"Ultra":[39.017132350009184,32.1]},"bg3/1650/1080":{"Low":[47.87349769166897,49.0],"Medium":[37.00225445201324,37.6],"High":[32.673625242053646,33.2],"Ultra":[31.63711796402905,32.1]},"bg3/1650/1440":{"Low":[34.38868837102592,49.0],"Medium":[26.579612076205688,37.6],"High":[23.47025328371193,33.2],"Ultra":[22.725705099498285,32.1]},"bg3/2060/720":{"Low":[118.46765002415465,null],"Medium":[94.93412031494046,null],"High":[83.06019890495205,null],"Ultra":[83.06019890495205,null]},"bg3/2060/900":{"Low":[91.65438733838758,null],"Medium":[73.4472966518754,null],"High":[64.26084793009562,null],"Ultra":[64.26084793009562,null]},"bg3/2060/1080":{"Low":[74.31813896862914,null],"Medium":[59.554883928159086,null],"High":[52.10603404154299,null],"Ultra":[52.10603404154299,null]},"bg3/2060/1440":{"Low":[53.38451219434366,null],"Medium":[42.779709925696146,null],"High":[37.4290213438178,null],"Ultra":[37.4290213438178,null]},"bg3/2070/720":{"Low":[152.2431128731981,null],"Medium":[122.75377198272832,null],"High":[106.91059767179883,null],"Ultra":[106.91059767179883,null]},"bg3/2070/900":{"Low":[117.78531298659925,null],"Medium":[94.97041396751868,null],"High":[82.71308941801125,null],"Ultra":[82.71308941801125,null]},"bg3/2070/1080":{"Low":[95.50645106254832,null],"Medium":[77.00694563685312,null],"High":[67.06807008809525,null],"Ultra":[67.06807008809525,null]},"bg3/2070/1440":{"Low":[68.6045879531413,null],"Medium":[55.31594689332914,null],"High":[48.176612804854514,null],"Ultra":[48.176612804854514,null]},"bg3/3060/720":{"Low":[154.9538805264221,null],"Medium":[124.99361627905284,null],"High":[108.82635932218439,null],"Ultra":[108.82635932218439,90.6]},"bg3/3060/900":{"Low":[119.88254162599834,null],"Medium":[96.70330523928062,null],"High":[84.19524898069918,null],"Ultra":[84.19524898069918,90.6]},"bg3/3060/1080":{"Low":[97.2069930005617,null],"Medium":[78.41206390878978,null],"High":[68.26988206406587,null],"Ultra":[68.26988206406587,90.6]},"bg3/3060/1440":{"Low":[69.82612825389062,null],"Medium":[56.32527724744849,null],"High":[49.03990334168555,null],"Ultra":[49.03990334168555,90.6]},"bg3/4050/720":{"Low":[150.10694415824966,93.0],"Medium":[123.45644486125536,77.0],"High":[106.24175036227204,66.0],"Ultra":[103.81963193168095,63.0]},"bg3/4050/900":{"Low":[116.13263198229042,93.0],"Medium":[95.51404804962941,77.0],"High":[82.19562502697195,66.0],"Ultra":[80.32171446344191,63.0]},"bg3/4050/1080":{"Low":[94.16637144262165,93.0],"Medium":[77.44775239401604,77.0],"High":[66.64848307604538,66.0],"Ultra":[65.12901903597668,63.0]},"bg3/4050/1440":{"Low":[67.64197643186029,93.0],"Medium":[55.63258902174743,77.0],"High":[47.87521333129101,66.0],"Ultra":[46.78374565325679,63.0]},"bg3/4060/720":{"Low":[200.76192425882184,129.0],"Medium":[158.45824221537913,101.0],"High":[137.92928504913485,88.0],"Ultra":[136.2782444947901,85.0]},"bg3/4060/900":{"Low":[155.3226654286324,129.0],"Medium":[122.59374695123257,101.0],"High":[106.7111917440981,88.0],"Ultra":[105.43383788041933,85.0]},"bg3/4060/1080":{"Low":[125.9436865982772,129.0],"Medium":[99.40537913334265,101.0],"High":[86.5269782259987,88.0],"Ultra":[85.49123335104241,85.0]},"bg3/4060/1440":{"Low":[90.46838855645181,129.0],"Medium":[71.40528205055472,101.0],"High":[62.15441597905692,88.0],"Ultra":[61.410415447360705,85.0]},"gta/3050-6/720":{"High":[182.29680484236613,116.0],"Highest":[96.60689284021697,61.0]},"gta/3050-6/900":{"High":[141.03683122072547,116.0],"Highest":[74.74146380155253,61.0]},"gta/3050-6/1080":{"High":[114.35999003145336,116.0],"Highest":[60.60426188890244,61.0]},"gta/3050-6/1440":{"High":[82.14753984832936,116.0],"Highest":[43.53350343182022,61.0]},"gta/3050-4/720":{"High":[176.447241458383,114.0],"Highest":[93.26664682086948,60.0]},"gta/3050-4/900":{"High":[136.51122319147254,114.0],"Highest":[72.15722918222512,60.0]},"gta/3050-4/1080":{"High":[110.69039192270363,114.0],"Highest":[58.508830200971914,60.0]},"gta/3050-4/1440":{"High":[79.51157899538626,114.0],"Highest":[42.02830429673477,60.0]},"gta/1650/720":{"High":[129.32447049269808,80.0],"Highest":[69.00289815583687,43.0]},"gta/1650/900":{"High":[100.05393969115498,80.0],"Highest":[53.38519295146719,43.0]},"gta/1650/1080":{"High":[81.12893239767205,80.0],"Highest":[43.2874879626468,43.0]},"gta/1650/1440":{"High":[58.2768694292224,80.0],"Highest":[31.094446942217996,43.0]},"gta/2060/720":{"High":[186.83892188105332,114.0],"Highest":[105.7638756438398,65.0]},"gta/2060/900":{"High":[144.5509125274387,114.0],"Highest":[81.82590962759093,65.0]},"gta/2060/1080":{"High":[117.20938972178323,114.0],"Highest":[66.34869862242618,65.0]},"gta/2060/1440":{"High":[84.19433238950404,114.0],"Highest":[47.65987092576247,65.0]},"gta/2070/720":{"High":[233.4871702809296,145.0],"Highest":[129.89331074767594,80.0]},"gta/2070/900":{"High":[180.6410740747289,145.0],"Highest":[100.4940320290445,80.0]},"gta/2070/1080":{"High":[146.4731676942363,145.0],"Highest":[81.48578212932263,80.0]},"gta/2070/1440":{"High":[105.21521011469075,145.0],"Highest":[58.53320320069763,80.0]},"gta/3060/720":{"High":[244.02205935214403,154.0],"Highest":[141.70152636857492,90.0]},"gta/3060/900":{"High":[188.79155906622793,154.0],"Highest":[109.62964641890035,90.0]},"gta/3060/1080":{"High":[153.08200436698175,154.0],"Highest":[88.89341289862192,90.0]},"gta/3060/1440":{"High":[109.96249693918364,154.0],"Highest":[63.854283096169446,90.0]},"gta/4050/720":{"High":[245.3696538433348,155.0],"Highest":[131.0410973207768,81.0]},"gta/4050/900":{"High":[189.8341470423167,155.0],"Highest":[101.38203542179633,81.0]},"gta/4050/1080":{"High":[153.92738886350256,155.0],"Highest":[82.20582141455066,81.0]},"gta/4050/1440":{"High":[110.56975701848238,155.0],"Highest":[59.05042479069045,81.0]},"gta/4060/720":{"High":[273.22164098117395,170.0],"Highest":[169.888237623336,108.0]},"gta/4060/900":{"High":[211.3822812102082,170.0],"Highest":[131.4367452396537,108.0]},"gta/4060/1080":{"High":[171.39973553569843,170.0],"Highest":[106.5757415653326,108.0]},"gta/4060/1440":{"High":[123.1205651647866,170.0],"Highest":[76.55592637508512,108.0]},"farcry/3050-6/720":{"Medium":[131.17527718047234,83.0],"High":[121.90778492633272,77.0],"Ultra":[114.24910788235222,72.0]},"farcry/3050-6/900":{"Medium":[101.4858458108016,83.0],"High":[94.31590258542968,77.0],"Ultra":[88.39064491259255,72.0]},"farcry/3050-6/1080":{"Medium":[82.28999627121078,83.0],"High":[76.47623380446637,77.0],"Ultra":[71.671727048788,72.0]},"farcry/3050-6/1440":{"Medium":[59.110889621002286,83.0],"High":[54.93472378035948,77.0],"Ultra":[51.483530665922295,72.0]},"farcry/3050-4/720":{"Medium":[116.49539545566209,72.0],"High":[108.4947734068476,67.0],"Ultra":[102.1298614210489,63.0]},"farcry/3050-4/900":{"Medium":[90.12852112838287,72.0],"High":[83.93871224755696,67.0],"Ultra":[79.0143965512281,63.0]},"farcry/3050-4/1080":{"Medium":[73.08088737232535,72.0],"High":[68.06186875299728,67.0],"Ultra":[64.06897775374783,63.0]},"farcry/3050-4/1440":{"Medium":[52.495764523223535,72.0],"High":[48.890482361889305,67.0],"Ultra":[46.02229242605015,63.0]},"farcry/1650/720":{"Medium":[90.99701246462541,57.0],"High":[84.56889007487871,53.0],"Ultra":[81.06620763443999,51.0]},"farcry/1650/900":{"Medium":[70.40129035536994,57.0],"High":[65.42807092164031,53.0],"Ultra":[62.71816477381108,51.0]},"farcry/1650/1080":{"Medium":[57.085023773977454,57.0],"High":[53.052479083750654,53.0],"Ultra":[50.85514639150576,51.0]},"farcry/1650/1440":{"Medium":[41.005549789973564,57.0],"High":[38.10887565123444,53.0],"Ultra":[36.53047856632233,51.0]},"farcry/2060/720":{"Medium":[148.18397663281206,94.0],"High":[139.93835681528975,89.0],"Ultra":[130.83240530762367,83.0]},"farcry/2060/900":{"Medium":[114.6448974794142,94.0],"High":[108.26554216641371,89.0],"Ultra":[101.22057751658708,83.0]},"farcry/2060/1080":{"Medium":[92.96003901551185,94.0],"High":[87.78732630148266,89.0],"Ultra":[82.07490295679452,83.0]},"farcry/2060/1440":{"Medium":[66.77543874591716,94.0],"High":[63.05975440838966,89.0],"Ultra":[58.95638290399174,83.0]},"farcry/2070/720":{"Medium":[190.7652465186941,122.0],"High":[177.35885671035422,113.0],"Ultra":[166.44370710053082,106.0]},"farcry/2070/900":{"Medium":[147.5885762194357,122.0],"High":[137.2165088740257,113.0],"Ultra":[128.7718292505907,106.0]},"farcry/2070/1080":{"Medium":[119.67248525880659,122.0],"High":[111.26227419578076,113.0],"Ultra":[104.41488923118631,106.0]},"farcry/2070/1440":{"Medium":[85.96363333752107,122.0],"High":[79.92237582916735,113.0],"Ultra":[75.00373401150746,106.0]},"farcry/3060/720":{"Medium":[183.3006322662003,114.0],"High":[173.39910050011062,108.0],"Ultra":[163.53456794681193,102.0]},"farcry/3060/900":{"Medium":[141.81345832108775,114.0],"High":[134.1529803125555,108.0],"Ultra":[126.52112733524206,102.0]},"farcry/3060/1080":{"Medium":[114.98971963248637,114.0],"High":[108.7782060788326,108.0],"Ultra":[102.58990318764549,102.0]},"farcry/3060/1440":{"Medium":[82.59988981338535,114.0],"High":[78.13800977101327,108.0],"Ultra":[73.69280250746326,102.0]},"farcry/4050/720":{"Medium":[184.79791965097553,115.0],"High":[173.68924584934254,108.0],"Ultra":[162.60824401841964,101.0]},"farcry/4050/900":{"Medium":[142.97185859232712,115.0],"High":[134.37745589063536,108.0],"Ultra":[125.80446205053038,101.0]},"farcry/4050/1080":{"Medium":[115.92901075470422,115.0],"High":[108.96022253970544,108.0],"Ultra":[102.00879374193445,101.0]},"farcry/4050/1440":{"Medium":[83.27460528748036,115.0],"High":[78.26875658612309,108.0],"Ultra":[73.27537757296773,101.0]},"farcry/4060/720":{"Medium":[216.795426188455,135.0],"High":[206.5851153192427,129.0],"Ultra":[194.93492001334394,122.0]},"farcry/4060/900":{"Medium":[167.72723997661873,135.0],"High":[159.8278700890475,129.0],"Ultra":[150.8145106367667,122.0]},"farcry/4060/1080":{"Medium":[136.00196009587174,135.0],"High":[129.5967405955583,129.0],"Ultra":[122.28824048114798,122.0]},"farcry/4060/1440":{"Medium":[97.69348907212859,135.0],"High":[93.09246537498959,129.0],"Ultra":[87.8425934205157,122.0]},"f1/3050-6/720":{"Low":[209.59743330869537,132.0],"Medium":[196.70153707228326,125.0],"High":[144.04819557095735,92.0]},"f1/3050-6/900":{"Low":[162.15839795665858,132.0],"Medium":[152.18128210700024,125.0],"High":[111.44518448339619,92.0]},"f1/3050-6/1080":{"Low":[131.4864536683862,132.0],"Medium":[123.39648979700623,125.0],"High":[90.3655454838509,92.0]},"f1/3050-6/1440":{"Low":[94.44989186575216,132.0],"Medium":[88.63867564132833,125.0],"High":[64.91175144829033,92.0]},"f1/3050-4/720":{"Low":[150.45165298267335,86.0],"Medium":[130.44253651822922,73.0],"High":[96.71489851683994,55.0]},"f1/3050-4/900":{"Low":[116.39932146339555,86.0],"Medium":[100.91894930815194,73.0],"High":[74.82502411627075,55.0]},"f1/3050-4/1080":{"Low":[94.38261712920367,86.0],"Medium":[81.83032713492382,73.0],"High":[60.67201693327979,55.0]},"f1/3050-4/1440":{"Low":[67.79731092559922,86.0],"Medium":[58.7806981905921,73.0],"High":[43.58217351483075,55.0]},"f1/1650/720":{"Low":[167.0014322929588,109.8],"Medium":[149.25180676383596,98.4],"High":[100.84389257921657,65.7]},"f1/1650/900":{"Low":[129.20332224302155,109.8],"Medium":[115.4710412952197,98.4],"High":[78.01948624187051,65.7]},"f1/1650/1080":{"Low":[104.76476616677773,109.8],"Medium":[93.62991934196505,98.4],"High":[63.2622527864075,65.7]},"f1/1650/1440":{"Low":[75.25505905535019,109.8],"Medium":[67.2566299457047,98.4],"High":[45.442802419247904,65.7]},"f1/2060/720":{"Low":[236.47018179160003,null],"Medium":[218.2020878041713,null],"High":[158.4632392746511,null]},"f1/2060/900":{"Low":[182.94892851750808,null],"Medium":[168.81552617588594,null],"High":[122.5976130058557,null]},"f1/2060/1080":{"Low":[148.34449597625948,null],"Medium":[136.88439908590257,null],"High":[99.40851393128398,null]},"f1/2060/1440":{"Low":[106.55943036667331,null],"Medium":[98.32736628807919,null],"High":[71.407533851545,null]},"f1/2070/720":{"Low":[302.48342330402755,null],"Medium":[284.9246778458628,null],"High":[209.88870515692676,null]},"f1/2070/900":{"Low":[234.0211259132438,null],"Medium":[220.43652237742066,null],"High":[162.38374506866026,null]},"f1/2070/1080":{"Low":[189.75648697540547,null],"Medium":[178.7413846685005,null],"High":[131.66917681424158,null]},"f1/2070/1440":{"Low":[136.30666259243122,null],"Medium":[128.39424885891282,null],"High":[94.5811463097342,null]},"f1/3060/720":{"Low":[307.7689263663073,null],"Medium":[290.3238329171776,null],"High":[214.0805302749624,null]},"f1/3060/900":{"Low":[238.11033967623857,null],"Medium":[224.6136648302794,null],"High":[165.6268174428053,null]},"f1/3060/1080":{"Low":[193.072233941109,null],"Medium":[182.12842878409947,null],"High":[134.29882838233502,null]},"f1/3060/1440":{"Low":[138.6884436324365,null],"Medium":[130.82724436177784,null],"High":[96.47008847314085,null]},"f1/4050/720":{"Low":[324.77639854021066,207.0],"Medium":[304.88102241651706,194.0],"High":[224.7661045453874,143.0]},"f1/4050/900":{"Low":[251.26844184131025,207.0],"Medium":[235.87606671517145,194.0],"High":[173.8938824425327,143.0]},"f1/4050/1080":{"Low":[203.74150677860962,207.0],"Medium":[191.2605693472321,194.0],"High":[141.0021941824259,143.0]},"f1/4050/1440":{"Low":[146.3524397147221,207.0],"Medium":[137.38708124707446,194.0],"High":[101.28527785038231,143.0]},"f1/4060/720":{"Low":[381.4400998288009,242.0],"Medium":[371.5595629449828,237.0],"High":[273.754933057174,174.0]},"f1/4060/900":{"Low":[295.1072182910181,242.0],"Medium":[287.4629833080836,237.0],"High":[211.79487113233665,174.0]},"f1/4060/1080":{"Low":[239.2882642772493,242.0],"Medium":[233.08992141262306,237.0],"High":[171.73428487981863,174.0]},"f1/4060/1440":{"Low":[171.88653321451403,242.0],"Medium":[167.43411399582183,237.0],"High":[123.36088002988748,174.0]},"returnal/3050-6/720":{"Low":[66.42018719977138,40.0],"Medium":[64.15067117420637,38.0],"High":[57.65507104789774,34.0],"Epic":[47.866998306762916,29.0]},"returnal/3050-6/900":{"Low":[51.38703741869467,40.0],"Medium":[49.63119014025703,38.0],"High":[44.605765479173755,34.0],"Epic":[37.03306685529315,29.0]},"returnal/3050-6/1080":{"Low":[41.66727964662516,40.0],"Medium":[40.24354745184387,38.0],"High":[36.16867205106381,34.0],"Epic":[30.028334582882483,29.0]},"returnal/3050-6/1440":{"Low":[29.93061222024595,40.0],"Medium":[28.907911036274367,38.0],"High":[25.980829726889063,34.0],"Epic":[21.57007718388095,29.0]},"returnal/3050-4/720":{"Low":[67.52232945202631,42.0],"Medium":[63.797602382868256,39.0],"High":[58.60242598018885,36.0],"Epic":[41.743725215344845,25.0]},"returnal/3050-4/900":{"Low":[52.23972735446683,42.0],"Medium":[49.3580328373832,39.0],"High":[45.33870173555629,36.0],"Epic":[32.29569894443202,25.0]},"returnal/3050-4/1080":{"Low":[42.35868494629624,42.0],"Medium":[40.02205731934946,39.0],"High":[36.76297484593035,36.0],"Epic":[26.1870305605769,25.0]},"returnal/3050-4/1440":{"Low":[30.427265327599798,42.0],"Medium":[28.74880933051091,39.0],"High":[26.40773176238107,36.0],"Epic":[18.81077583071446,25.0]},"returnal/1650/720":{"Low":[60.14456606551272,39.0],"Medium":[56.99166311848103,37.0],"High":[50.92073677271101,33.0],"Epic":[35.695539825518765,23.0]},"returnal/1650/900":{"Low":[46.53180301410372,39.0],"Medium":[44.09250935133025,37.0],"High":[39.39564033531975,33.0],"Epic":[27.616423831770714,23.0]},"returnal/1650/1080":{"Low":[37.73040334769286,39.0],"Medium":[35.75249731744472,37.0],"High":[31.94403190312059,33.0],"Epic":[22.39283119714326,23.0]},"returnal/1650/1440":{"Low":[27.102658995035487,39.0],"Medium":[25.68188137524581,37.0],"High":[22.946168786445053,33.0],"Epic":[16.085310890446053,23.0]},"returnal/2060/720":{"Low":[83.36313630345231,null],"Medium":[83.36313630345231,null],"High":[78.2964337084595,null],"Epic":[62.557386757083734,null]},"returnal/2060/900":{"Low":[64.49522028116164,null],"Medium":[64.49522028116164,null],"High":[60.57528499017545,null],"Epic":[48.3985202335154,null]},"returnal/2060/1080":{"Low":[52.29607532011944,null],"Medium":[52.29607532011944,null],"High":[49.11758813403435,null],"Epic":[39.24403465063503,null]},"returnal/2060/1440":{"Low":[37.56553257908804,null],"Medium":[37.56553257908804,null],"High":[35.28234855026366,null],"Epic":[28.18993687727317,null]},"returnal/2070/720":{"Low":[103.01383877041282,null],"Medium":[103.01383877041282,null],"High":[101.6907860899339,null],"Epic":[85.79035016454245,null]},"returnal/2070/900":{"Low":[79.69829972952566,null],"Medium":[79.69829972952566,null],"High":[78.67469891680605,null],"Epic":[66.37307300578392,null]},"returnal/2070/1080":{"Low":[64.62352198149063,null],"Medium":[64.62352198149063,null],"High":[63.79353326346843,null],"Epic":[53.81873586920858,null]},"returnal/2070/1440":{"Low":[46.42063492357602,null],"Medium":[46.42063492357602,null],"High":[45.824434003405955,null],"Epic":[38.659296386669496,null]},"returnal/3060/720":{"Low":[104.55940726633334,null],"Medium":[104.55940726633334,93.0],"High":[104.55940726633334,85.0],"Epic":[104.55940726633334,72.0]},"returnal/3060/900":{"Low":[80.8940534526241,null],"Medium":[80.8940534526241,93.0],"High":[80.8940534526241,85.0],"Epic":[80.8940534526241,72.0]},"returnal/3060/1080":{"Low":[65.59310122309739,null],"Medium":[65.59310122309739,93.0],"High":[65.59310122309739,85.0],"Epic":[65.59310122309739,72.0]},"returnal/3060/1440":{"Low":[47.11710708454856,null],"Medium":[47.11710708454856,93.0],"High":[47.11710708454856,85.0],"Epic":[47.11710708454856,72.0]},"returnal/4050/720":{"Low":[101.56323204926417,63.0],"Medium":[101.56323204926417,68.0],"High":[101.34135122428503,63.0],"Epic":[86.6192920639443,54.0]},"returnal/4050/900":{"Low":[78.57601469839084,63.0],"Medium":[78.57601469839084,68.0],"High":[78.40435305851318,63.0],"Epic":[67.0143971302458,54.0]},"returnal/4050/1080":{"Low":[63.71351497224234,63.0],"Medium":[63.71351497224234,68.0],"High":[63.57432279630308,63.0],"Epic":[54.33875478799448,54.0]},"returnal/4050/1440":{"Low":[45.76695493432521,63.0],"Medium":[45.76695493432521,68.0],"High":[45.66696983624676,63.0],"Epic":[39.03283852182621,54.0]},"returnal/4060/720":{"Low":[130.94080553930337,84.0],"Medium":[129.5930045204512,80.0],"High":[119.81957182043828,74.0],"Epic":[106.53184469555906,66.0]},"returnal/4060/900":{"Low":[101.30444308511922,84.0],"Medium":[100.26169532561049,80.0],"High":[92.70032320309431,74.0],"Epic":[82.42006113575219,66.0]},"returnal/4060/1080":{"Low":[82.14290551682302,84.0],"Medium":[81.29739145960409,80.0],"High":[75.16623810717405,74.0],"Epic":[66.83046753315955,66.0]},"returnal/4060/1440":{"Low":[59.00523078346596,84.0],"Medium":[58.397877637592025,80.0],"High":[53.9937222665008,74.0],"Epic":[48.00593715732886,66.0]}}};
+"use strict";
+const $ = id => document.getElementById(id);
+let catalog, reportText, requestNumber = 0;
+const defaults = { game: "rdr2", gpu: "3050-6", height: 1080, target: 60 };
+const hues = { cyberpunk: 255, bg3: 295, witcher: 130, gta: 315, returnal: 165,
+               mafia: 185, f1: 340, forza: 15, farcry: 80 };
+
+function options(id, items) {
+  $(id).replaceChildren(...Object.entries(items).map(([value, label]) => new Option(label, value)));
+}
+
+function configuration() {
+  return {
+    game: $("game").value, gpu: $("gpu").value, height: Number($("height").value),
+    target: Number($("controls").elements.target.value),
+    anchor: $("anchor").value, measured: $("measured").value === "" ? null : $("measured").valueAsNumber
+  };
+}
+
+function resetReading() {
+  const presets = catalog.presets[$("game").value];
+  options("anchor", Object.fromEntries(presets.map(p => [p, p])));
+  $("measured").value = "";
+}
+
+function restore() {
+  for (const id of ["game", "gpu", "height"]) $(id).value = defaults[id];
+  $("controls").elements.target.value = String(defaults.target);
+  $("calibration").open = false;
+  resetReading();
+  analyze();
+}
+
+function element(tag, text, cls) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+}
+
+function render(config, result) {
+  const {game, height, gpu, target, measured, anchor} = config;
+  const {best, gap, rows, reason, tip} = result;
+  const title = catalog.games[game];
+  $("gameName").textContent = title;
+  $("report").style.setProperty("--hue", (hues[game] || 0) + "deg");
+  $("heroLabel").textContent = best.source === "Your reading" ? "YOUR MEASURED AVERAGE" : "ESTIMATED AVERAGE";
+  $("fps").textContent = best.fps;
+  $("quality").textContent = best.preset + " preset";
+  $("gap").textContent = gap === 0 ? "On target" : Math.abs(gap) + " FPS " + (gap > 0 ? "above" : "below") + " target";
+  $("res").textContent = height + "p";
+  const max = Math.max(...rows.map(row => row.fps));
+  $("bars").replaceChildren(...rows.map(row => {
+    const box = element("div", undefined, row.preset === best.preset ? "row pick" : "row");
+    const track = element("div", undefined, "track");
+    const fill = element("div");
+    fill.style.width = row.fps / max * 100 + "%";
+    track.append(fill);
+    box.append(element("span", row.preset), track, element("strong", row.fps + " FPS"),
+               element("small", row.source));
+    return box;
+  }));
+  $("reason").textContent = reason;
+  $("tip").textContent = tip;
+  reportText = [
+    "FRAMEWISE  /  AI Gaming Performance Advisor", title,
+    catalog.gpus[gpu] + " Laptop GPU  |  " + catalog.resolutions[height] + " x " + height,
+    "Target: " + target + " FPS",
+    measured === null ? "No calibration" : "Calibration: " + measured + " FPS at " + anchor,
+    "", "Recommendation: " + best.preset + " at ~" + best.fps + " FPS", reason, tip, "",
+    ...rows.map(row => row.preset + ": " + row.fps + " FPS (" + row.source + ")"),
+    "", "Estimates are approximate. Power, memory, CPU and game version affect results.",
+    "Source: Notebookcheck laptop benchmarks. See the project README for methods and links."
+  ].join("\n");
+  $("report").hidden = false;
+  $("export").disabled = false;
+}
+
+function showError(message) {
+  $("error").textContent = message;
+  $("error").hidden = false;
+  $("report").hidden = true;
+  $("export").disabled = true;
+}
+
+// Python precomputes the unrounded model outputs for offline use.
+function offlineAdvice({game, gpu, height, target, measured, anchor}) {
+  const raw = catalog.predictions[[game, gpu, height].join("/")];
+  const factor = measured === null ? 1 : measured / raw[anchor][0];
+  const rows = Object.entries(raw).map(([preset, [value, reference]]) => {
+    let source = reference === null ? "Model only" : "Benchmark + model";
+    if (height !== 1080) source += " · scaled";
+    if (measured !== null) source = preset === anchor ? "Your reading" : "Calibrated estimate";
+    return {preset, fps: Math.max(1, Math.floor(value * factor + .5)), source, reference};
+  });
+  const best = rows.filter(r => r.fps >= target).pop() || rows[0];
+  const gap = best.fps - target;
+  let reason = best.preset + " is the highest listed option projected to reach " + target + " FPS.";
+  if (gap < 0) {
+    reason = "Even " + best.preset + " falls " + -gap + " FPS short of your target. Try a lower " +
+      (height > 720 ? "resolution." : "FPS target.");
+  } else if (gap < 5) reason += " Expect some dips below target.";
+  return {rows, best, gap, reason, tip: catalog.tips[game]};
+}
+
+async function analyze(scroll = false) {
+  const number = ++requestNumber;
+  $("export").disabled = true;
+  $("error").hidden = true;
+  if (!$("controls").checkValidity()) {
+    showError("Enter an average from 1 to 500 FPS or clear the reading.");
+    return;
+  }
+  const config = configuration();
+  try {
+    let result;
+    if (window.offline) {
+      result = offlineAdvice(config);
+    } else {
+      const response = await fetch("/api/advise", {
+        method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(config)
+      });
+      result = await response.json();
+      if (number !== requestNumber) return;
+      if (!response.ok) return showError(result.error);
+    }
+    render(config, result);
+    if (scroll) {
+      $("report").scrollIntoView({behavior: "smooth", block: "nearest"});
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+        $("report").animate([{opacity: .5}, {opacity: 1}], {duration: 300});
+    }
+  } catch {
+    if (number === requestNumber) showError("Could not reach the local advisor. Restart app.py and try again.");
+  }
+}
+
+function download() {
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([reportText], {type:"text/plain;charset=utf-8"}));
+  link.download = "Framewise-" + $("game").value + "-" + $("height").value + "p.txt";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+
+async function init() {
+  catalog = window.offline || await (await fetch("/api/catalog")).json();
+  options("game", catalog.games);
+  options("gpu", catalog.gpus);
+  options("height", Object.fromEntries(Object.entries(catalog.resolutions)
+    .map(([height, width]) => [height, width + " × " + height + "  (" + height + "p)"])));
+  for (const fps of catalog.targets) {
+    const label = element("label");
+    const radio = element("input");
+    radio.type = "radio";
+    radio.name = "target";
+    radio.value = fps;
+    label.append(radio, element("span", fps));
+    $("targets").append(label);
+  }
+  $("controls").addEventListener("submit", e => {e.preventDefault(); analyze(true);});
+  $("controls").addEventListener("input", e => {
+    if (["game", "gpu", "height"].includes(e.target.id)) resetReading();
+    analyze();
+  });
+  $("clear").onclick = () => {resetReading(); analyze();};
+  $("restore").onclick = restore;
+  $("export").onclick = download;
+  $("about").onclick = () => $("method").showModal();
+  $("close").onclick = () => $("method").close();
+  restore();
+}
+
+init().catch(() => showError("Start app.py and open the local address printed by Python."));
+</script></body>
+</html>
