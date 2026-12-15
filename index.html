@@ -531,7 +531,7 @@ function analyze(submit = false, animate = true) {
   const invalid = !$("controls").checkValidity();
   $("error").hidden = !invalid;
   if (invalid) {
-    $("error").textContent = "Check your readings. FPS must be 1–500 and frame times 0.1–1000 ms.";
+    $("error").textContent = "Enter 1 to 500 FPS and frame times of 0.1 to 1000 ms.";
     $("export").disabled = true;
     $("report").hidden = true;
     trailer($("game").value,false);
