@@ -167,6 +167,12 @@ dialog{max-height:86vh}
   #targets{gap:4px}.choices span{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.system{background:#101317;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;color:var(--soft);overflow-wrap:anywhere}
+.system button,.system summary,.origin{color:var(--accent);cursor:pointer}
+.system button{padding:0}
+.system details{margin:6px 0 0;padding:0;border:none}
+.system input{padding:8px;height:auto;margin-top:6px}
+.origin{float:right;font-size:11px;cursor:default}
 </style>
   
 </head>
@@ -193,12 +199,19 @@ dialog{max-height:86vh}
         <div class="heading"><h2><svg><use href="#tune"/></svg>Configuration</h2>
           <button type="button" id="restore" aria-label="Restore defaults" title="Restore defaults"><svg><use href="#reset"/></svg></button>
         </div>
+        <div class="system">
+          <button type="button" id="scan">Detect system again</button>
+          <div id="scanInfo" role="status"></div>
+          <details><summary>Import Windows hardware details</summary>
+          Press Win + R, type dxdiag and press Enter. Choose Save All Information, then select the English .txt report here. Processed locally.
+          <input type="file" id="dx" accept=".txt" aria-label="Select DxDiag report"></details>
+        </div>
         <label for="game">Game</label><select id="game"></select>
-        <label for="cpu">Processor</label><select id="cpu"></select>
-        <label for="gpu">Laptop GPU</label><select id="gpu"></select>
+        <label for="cpu">Processor <span class="origin" id="src-cpu"></span></label><select id="cpu"></select>
+        <label for="gpu">Laptop GPU <span class="origin" id="src-gpu"></span></label><select id="gpu"></select>
         <div class="pair">
-          <div><label for="height">Resolution</label><select id="height"></select></div>
-          <div><label for="ram">Memory</label><select id="ram"></select></div>
+          <div><label for="height">Resolution <span class="origin" id="src-height"></span></label><select id="height"></select></div>
+          <div><label for="ram">Memory <span class="origin" id="src-ram"></span></label><select id="ram"></select></div>
         </div>
         <fieldset><legend>Quality preset</legend><div class="choices" id="levels"></div></fieldset>
         <p id="rtNote" class="hint"></p>
@@ -544,6 +557,8 @@ function analyze(submit = false, animate = true) {
 }
 
 function restore() {
+  for(const key of Object.keys(sources)) delete sources[key];
+  showSources();
   for (const id of ["game","gpu","height","cpu","ram"]) $(id).value = defaults[id];
   $("controls").elements.target.value = String(defaults.target);
   $("controls").elements.preset.value = defaults.preset;
@@ -562,6 +577,75 @@ function download() {
   setTimeout(() => URL.revokeObjectURL(link.href),1000);
 }
 
+
+function laptopGPU(name, mb=0) {
+  const m = name.match(/\b(?:RTX|GTX)\s*(\d{4})\b(?!\s*(?:Ti|Super|Max-Q)\b)/i);
+  if (!m || !/\b(?:laptop|mobile|notebook)\b/i.test(name)) return;
+  const id = m[1];
+  if (id !== "3050") return catalog.gpus[id] ? id : undefined;
+  const gb = name.match(/\b([46])\s*GB\b/i)?.[1] || Math.round(mb/1024);
+  if (+gb===4 || +gb===6) return "3050-"+gb;
+}
+
+function parseDx(text) {
+  const cpuLine = text.match(/^\s*Processor:\s*(.+)$/im)?.[1] || "";
+  const cpu = Object.keys(catalog.cpus).find(id=>new RegExp("\\b"+id+"\\b","i").test(cpuLine));
+  const mb = text.match(/^\s*Memory:\s*(\d+)\s*MB RAM/im)?.[1];
+  const cards = text.split(/^\s*Card name:\s*/im).slice(1);
+  const gpu = cards.map(card=>laptopGPU(card.split(/\r?\n/)[0],Number(card.match(/Dedicated Memory:\s*(\d+)\s*MB/i)?.[1]))).find(Boolean);
+  return {cpu, gpu, ram:mb && String(+mb/1024)};
+}
+
+const sources = {};
+function showSources() {
+  for (const key of ["cpu","gpu","ram","height"]) {
+    $("src-"+key).textContent = sources[key] || "Example";
+  }
+}
+function applySystem(values, source) {
+  const matched = [];
+  for (const [key,value] of Object.entries(values)) {
+    if (!value || !Array.from($(key).options).some(o=>o.value===value)) continue;
+    $(key).value=value;
+    sources[key]=source;
+    matched.push(key);
+  }
+  showSources();
+  if (matched.length) { configure(); analyze(false,false); }
+  return matched.length;
+}
+function detectSystem() {
+  let name="";
+  try {
+    const gl=document.createElement("canvas").getContext("webgl",{powerPreference:"high-performance"});
+    const ext=gl?.getExtension("WEBGL_debug_renderer_info");
+    if (ext) name=String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)||"");
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+  } catch {}
+  const ratio=window.devicePixelRatio||1;
+  const width=Math.round(screen.width*ratio), h=Math.round(screen.height*ratio);
+  const height=Object.keys(catalog.resolutions).find(k=>Math.abs(+k-h)<=2 && Math.abs(catalog.resolutions[k]-width)<=2);
+  const gpu=laptopGPU(name);
+  applySystem({gpu,height},"Browser");
+  const info=[name.replace(/^ANGLE \([^,]+,\s*/,"").split(/,| Direct3D| \(0x/)[0].slice(0,85)||"GPU unavailable",
+    navigator.hardwareConcurrency && navigator.hardwareConcurrency+" logical processors",
+    navigator.deviceMemory && "RAM hint ≈ "+navigator.deviceMemory+" GB (may be capped)",
+    width+" × "+h+" estimated"].filter(Boolean);
+  $("scanInfo").textContent=info.join(" · ")+". "+(gpu?"":"Check GPU and VRAM. ")+"Confirm example values below.";
+}
+async function importDx(e) {
+  const file=e.target.files[0];
+  if (!file) return;
+  e.target.value="";
+  try {
+    if(file.size>5000000) throw Error();
+    const bytes=new Uint8Array(await file.arrayBuffer());
+    const data=new TextDecoder(bytes[0]===255 || bytes[1]===0?"utf-16le":"utf-8").decode(bytes);
+    const count=applySystem(parseDx(data),"DxDiag");
+    $("scanInfo").textContent=count+" of 3 hardware fields matched. Check remaining fields manually.";
+  } catch { $("scanInfo").textContent="Could not read report. Choose a DxDiag text file under 5 MB."; }
+}
+
 async function init() {
   catalog = window.offline || await (await fetch("/api/dashboard")).json();
   options("game",catalog.games);
@@ -574,6 +658,8 @@ async function init() {
   $("controls").addEventListener("submit",e => {e.preventDefault();analyze(true);});
   $("controls").addEventListener("input",e => {
     const id = e.target.id;
+    if(id==="dx") return;
+    if(["cpu","ram","gpu","height"].includes(id)) { sources[id]="Manual"; showSources(); }
     if (["game","gpu","height","cpu","ram"].includes(id)) configure();
     if (id === "anchor") resetReadings();
     if (id === "game" && !reduced()) trailer($("game").value,true);
@@ -585,7 +671,10 @@ async function init() {
   $("export").onclick = download;
   $("about").onclick = () => $("method").showModal();
   $("close").onclick = () => $("method").close();
+  $("scan").onclick=detectSystem;
+  $("dx").onchange=importDx;
   restore();
+  detectSystem();
 }
 
 if (typeof document !== "undefined") init().catch(error => {
